@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOBA MASTERY — The Ultimate Guide to Winning</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;700;900&family=Share+Tech+Mono&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060c18;
+    --bg2: #0d1526;
+    --bg3: #111d35;
+    --cyan: #00e5ff;
+    --gold: #ffc843;
+    --red: #ff3860;
+    --green: #39ff14;
+    --purple: #b04aff;
+    --text: #c8d8f0;
+    --text-dim: #6a7f9e;
+    --border: rgba(0,229,255,0.15);
+    --glow-cyan: 0 0 20px rgba(0,229,255,0.4);
+    --glow-gold: 0 0 20px rgba(255,200,67,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* SCANLINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* HEADER */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 60%, #0d2244 0%, #060c18 70%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orbFloat 10s ease-in-out infinite;
+  }
+  .orb1 { width: 400px; height: 400px; background: rgba(0,150,255,0.12); top: 10%; left: 10%; animation-delay: 0s; }
+  .orb2 { width: 300px; height: 300px; background: rgba(255,200,67,0.08); bottom: 15%; right: 15%; animation-delay: -4s; }
+  .orb3 { width: 250px; height: 250px; background: rgba(176,74,255,0.1); top: 50%; left: 60%; animation-delay: -7s; }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(30px,-20px) scale(1.05); }
+    66% { transform: translate(-20px,30px) scale(0.95); }
+  }
+
+  .hero-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--cyan);
+    background: rgba(0,229,255,0.1);
+    border: 1px solid var(--cyan);
+    padding: 0.4rem 1.2rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: uppercase;
+    animation: fadeInDown 1s ease 0.2s both;
+  }
+
+  .hero h1 .line1 { color: #fff; display: block; }
+  .hero h1 .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--cyan), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-top: 1.5rem;
+    max-width: 600px;
+    animation: fadeInDown 1s ease 0.4s both;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInDown 1s ease 0.6s both;
+  }
+
+  .btn {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.8rem 2rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: #060c18;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+  .btn-primary:hover {
+    background: #fff;
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+  .btn-outline:hover {
+    background: rgba(0,229,255,0.1);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-2px);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s ease infinite;
+    color: var(--text-dim);
+    font-size: 1.5rem;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(6,12,24,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  .nav-inner {
+    display: flex;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    white-space: nowrap;
+  }
+
+  .nav-item {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    display: block;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+    max-width: 200px;
+  }
+
+  .section-title {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+
+  .section-title span {
+    background: linear-gradient(90deg, var(--cyan), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-desc {
+    font-size: 1.1rem;
+    color: var(--text);
+    max-width: 720px;
+    margin-bottom: 3rem;
+  }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    position: relative;
+    transition: all 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(0,229,255,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), var(--glow-cyan);
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .card h3 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .card p { font-size: 0.95rem; color: var(--text); }
+
+  .card-tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-bottom: 0.8rem;
+  }
+  .tag-pc { background: rgba(0,229,255,0.15); color: var(--cyan); border: 1px solid rgba(0,229,255,0.3); }
+  .tag-mobile { background: rgba(255,200,67,0.15); color: var(--gold); border: 1px solid rgba(255,200,67,0.3); }
+  .tag-crossplay { background: rgba(176,74,255,0.15); color: var(--purple); border: 1px solid rgba(176,74,255,0.3); }
+
+  /* QUOTE BLOCK */
+  .quote-block {
+    position: relative;
+    background: var(--bg2);
+    border-left: 3px solid var(--gold);
+    padding: 2rem 2rem 2rem 3rem;
+    margin: 2rem 0;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  }
+
+  .quote-block::before {
+    content: '"';
+    font-family: Georgia, serif;
+    font-size: 6rem;
+    color: var(--gold);
+    opacity: 0.2;
+    position: absolute;
+    top: -1rem;
+    left: 1rem;
+    line-height: 1;
+  }
+
+  .quote-block p {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: #e0eaff;
+    position: relative;
+  }
+
+  .quote-block cite {
+    display: block;
+    margin-top: 0.8rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    font-style: normal;
+  }
+
+  /* STRATEGY TABS */
+  .tab-bar {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+
+  .tab-btn {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    background: transparent;
+    border: none;
+    padding: 0.7rem 1.4rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--cyan); }
+  .tab-btn.active {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+    background: rgba(0,229,255,0.05);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* STRATEGY TIER */
+  .strategy-tier {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .strategy-tier::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--cyan), var(--purple));
+    border-radius: 2px;
+  }
+
+  .tier-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 0.8rem;
+    display: inline-block;
+  }
+  .tier-beginner { background: rgba(57,255,20,0.15); color: var(--green); }
+  .tier-intermediate { background: rgba(0,229,255,0.15); color: var(--cyan); }
+  .tier-advanced { background: rgba(176,74,255,0.15); color: var(--purple); }
+  .tier-expert { background: rgba(255,56,96,0.15); color: var(--red); }
+
+  .strategy-tier h4 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .strategy-tier p { font-size: 0.95rem; color: var(--text); }
+
+  /* HABITS CHECKLIST */
+  .habits-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 700px) {
+    .habits-split { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 3rem; }
+  }
+
+  .habit-column h3 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .good-col h3 { background: rgba(57,255,20,0.08); border-left: 3px solid var(--green); color: var(--green); }
+  .bad-col h3 { background: rgba(255,56,96,0.08); border-left: 3px solid var(--red); color: var(--red); }
+
+  .habit-item {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .good-col .habit-item { background: rgba(57,255,20,0.04); border: 1px solid rgba(57,255,20,0.1); }
+  .bad-col .habit-item { background: rgba(255,56,96,0.04); border: 1px solid rgba(255,56,96,0.1); }
+
+  .good-col .habit-item:hover { background: rgba(57,255,20,0.1); border-color: rgba(57,255,20,0.3); }
+  .bad-col .habit-item:hover { background: rgba(255,56,96,0.1); border-color: rgba(255,56,96,0.3); }
+
+  .habit-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    border: 2px solid;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    transition: all 0.2s ease;
+  }
+
+  .good-col .habit-check { border-color: var(--green); }
+  .bad-col .habit-check { border-color: var(--red); }
+
+  .habit-item.checked .habit-check { background: var(--green); }
+  .bad-col .habit-item .habit-check.x { background: var(--red); }
+
+  .habit-text { font-size: 0.9rem; }
+  .habit-title { font-weight: 700; color: #e0eaff; display: block; }
+  .habit-desc { color: var(--text-dim); font-size: 0.82rem; margin-top: 0.2rem; display: block; }
+
+  /* PROGRESS RING */
+  .progress-widget {
+    text-align: center;
+    margin: 2rem 0;
+    padding: 2rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+  }
+
+  .progress-ring-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .progress-ring svg { transform: rotate(-90deg); }
+  .progress-ring circle { transition: stroke-dashoffset 0.5s ease; }
+
+  .progress-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .progress-pct {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--cyan);
+  }
+
+  .progress-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* LEGEND PROFILE */
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .legend-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .legend-card:hover {
+    border-color: rgba(255,200,67,0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), var(--glow-gold);
+  }
+
+  .legend-header {
+    background: linear-gradient(135deg, var(--bg3) 0%, rgba(255,200,67,0.08) 100%);
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid rgba(255,200,67,0.15);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .legend-icon {
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    background: rgba(255,200,67,0.1);
+    border: 1px solid rgba(255,200,67,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .legend-name {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .legend-type {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    margin-top: 0.2rem;
+  }
+
+  .legend-body { padding: 1.2rem 1.5rem; }
+
+  .legend-strategy {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .legend-tactics {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .legend-tactics li {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .legend-tactics li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ACCORDION */
+  .accordion-item {
+    border: 1px solid var(--border);
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .accordion-item:hover { border-color: rgba(0,229,255,0.3); }
+
+  .accordion-btn {
+    width: 100%;
+    background: var(--bg2);
+    border: none;
+    padding: 1.2rem 1.5rem;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+    color: #fff;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .accordion-btn:hover { background: var(--bg3); }
+
+  .accordion-icon {
+    color: var(--cyan);
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .accordion-btn.open .accordion-icon { transform: rotate(45deg); }
+
+  .accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background: var(--bg);
+  }
+
+  .accordion-panel.open { max-height: 600px; }
+
+  .accordion-panel-inner {
+    padding: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* MINDSET WHEEL */
+  .mindset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .mindset-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mindset-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  .mindset-item:hover::after { transform: scaleX(1); }
+  .mindset-item:hover { transform: translateY(-3px); }
+
+  .mindset-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  .mindset-item h4 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .mindset-item p { font-size: 0.85rem; color: var(--text-dim); }
+
+  /* BENEFITS */
+  .benefit-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    margin-bottom: 1rem;
+    transition: all 0.3s;
+    align-items: flex-start;
+  }
+
+  .benefit-item:hover { border-color: rgba(0,229,255,0.3); transform: translateX(6px); }
+
+  .benefit-num {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(0,229,255,0.2);
+    line-height: 1;
+    min-width: 50px;
+  }
+
+  .benefit-content h4 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .benefit-content p { font-size: 0.9rem; color: var(--text); }
+
+  /* CHECKLIST SCORE */
+  .score-bar {
+    height: 8px;
+    background: var(--bg3);
+    border-radius: 4px;
+    margin-top: 1rem;
+    overflow: hidden;
+  }
+
+  .score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--gold));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* INDIVIDUAL / TEAM STRATEGIES */
+  .strategy-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .strategy-card:hover { border-color: rgba(0,229,255,0.35); }
+
+  .strategy-card::before {
+    content: attr(data-num);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(0,229,255,0.05);
+    position: absolute;
+    right: 1.5rem;
+    top: 0.5rem;
+    line-height: 1;
+  }
+
+  .strategy-card h4 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .strategy-card p { font-size: 0.9rem; color: var(--text); max-width: 85%; }
+
+  /* SUMMARY */
+  .summary-box {
+    background: linear-gradient(135deg, rgba(0,229,255,0.06), rgba(255,200,67,0.04));
+    border: 1px solid rgba(0,229,255,0.25);
+    padding: 3rem;
+    text-align: center;
+    margin: 3rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .summary-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0,229,255,0.04), transparent 70%);
+  }
+
+  .catchphrase {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.1;
+    background: linear-gradient(90deg, var(--cyan), var(--gold), var(--cyan));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+    position: relative;
+  }
+
+  @keyframes shimmer { to { background-position: 200% 0; } }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* TOOLTIP */
+  [data-tip] { position: relative; cursor: help; }
+  [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-family: 'Nunito', sans-serif;
+    padding: 0.5rem 0.8rem;
+    width: max-content;
+    max-width: 240px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 100;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  [data-tip]:hover::after { opacity: 1; }
+
+  /* UTILITY */
+  .text-cyan { color: var(--cyan); }
+  .text-gold { color: var(--gold); }
+  .text-red { color: var(--red); }
+  .text-green { color: var(--green); }
+  .text-purple { color: var(--purple); }
+  .mt-2 { margin-top: 2rem; }
+  .mb-1 { margin-bottom: 1rem; }
+  .flex { display: flex; }
+  .gap-1 { gap: 1rem; }
+  .flex-wrap { flex-wrap: wrap; }
+  .w-full { width: 100%; }
+
+  .highlight {
+    background: rgba(0,229,255,0.1);
+    border-left: 3px solid var(--cyan);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+  }
+
+  .stat-box {
+    flex: 1;
+    min-width: 150px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--cyan);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+    .legend-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 0.5rem; }
+    main { padding: 0 1rem; }
+    .summary-box { padding: 2rem 1rem; }
+    .habits-split { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+
+  <div class="hero-badge">// The Ultimate Playbook — 2025 Edition</div>
+  <h1>
+    <span class="line1">MOBA</span>
+    <span class="line2">Mastery</span>
+  </h1>
+  <p class="hero-subtitle">From Bronze to Legend — The complete strategic guide to dominating every match, every lane, every team fight.</p>
+  <div class="hero-cta">
+    <a href="#what-is-moba" class="btn btn-primary">Start The Guide</a>
+    <a href="#summary" class="btn btn-outline">Jump to Summary</a>
+  </div>
+  <div class="scroll-indicator">↓</div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#what-is-moba" class="nav-item">What is MOBA</a>
+    <a href="#famous-games" class="nav-item">Famous Games</a>
+    <a href="#why-strategy" class="nav-item">Why Strategy</a>
+    <a href="#strategies" class="nav-item">Strategies</a>
+    <a href="#mindset" class="nav-item">Mindset</a>
+    <a href="#benefits" class="nav-item">Life Benefits</a>
+    <a href="#habits" class="nav-item">Habits</a>
+    <a href="#legends" class="nav-item">Famous Strategists</a>
+    <a href="#individual" class="nav-item">Solo Play</a>
+    <a href="#team" class="nav-item">Team Play</a>
+    <a href="#summary" class="nav-item">Summary</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- SECTION 1: WHAT IS MOBA -->
+<section class="section" id="what-is-moba">
+  <div class="section-label">Chapter 01</div>
+  <h2 class="section-title">What is a <span>MOBA</span> Game?</h2>
+  <p class="section-desc">MOBA stands for <strong>Multiplayer Online Battle Arena</strong> — a genre where two teams of players compete to destroy each other's base by controlling powerful characters called <em>Heroes</em> or <em>Champions</em>.</p>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <span class="stat-val">2</span>
+      <span class="stat-label">Opposing Teams</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-val">3</span>
+      <span class="stat-label">Lanes on the Map</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-val">5v5</span>
+      <span class="stat-label">Standard Format</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-val">∞</span>
+      <span class="stat-label">Strategies Possible</span>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p>A MOBA game is like chess on steroids — it combines resource management, real-time decision making, teamwork, and execution all at once.</p>
+    <cite>— Game Design Theory</cite>
+  </div>
+
+  <h3 style="font-family:'Exo 2',sans-serif;font-size:1.4rem;font-weight:700;text-transform:uppercase;color:#fff;margin:2rem 0 1rem;">Core Components of a MOBA</h3>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🗺️</span>
+      <h3>The Map</h3>
+      <p>Typically divided into 3 lanes (Top, Mid, Bottom) with a jungle area between them. Each lane leads to the enemy base. Controlling the map is essential.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚔️</span>
+      <h3>Heroes / Champions</h3>
+      <p>Each player controls a unique character with special abilities. Heroes have different roles: Tank, Damage Dealer (DPS), Support, Jungler, and Assassin.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏰</span>
+      <h3>Base & Towers</h3>
+      <p>Towers guard each lane, protecting the base. The ultimate goal is to destroy the enemy's main building (Nexus in LoL, Ancient in Dota 2, Crystal in MLBB).</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💰</span>
+      <h3>Gold & Experience</h3>
+      <p>You earn gold by killing enemies (minions, heroes, monsters). Gold buys items that power up your hero. Experience levels up your hero, unlocking stronger abilities.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌲</span>
+      <h3>The Jungle</h3>
+      <p>The area between lanes is filled with neutral monsters. The Jungler kills these for resources and "ganks" lanes — surprise attacks to help teammates.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🐉</span>
+      <h3>Objectives</h3>
+      <p>Major objectives like Dragons, Barons, Lord, and Turtle grant powerful buffs to the team that secures them. Objectives often win games.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: FAMOUS GAMES -->
+<section class="section" id="famous-games">
+  <div class="section-label">Chapter 02</div>
+  <h2 class="section-title">Famous <span>MOBA Games</span></h2>
+  <p class="section-desc">The MOBA genre has exploded across PC and Mobile platforms. Here are the most iconic titles that define the genre.</p>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('games', 'pc', this)">💻 PC / Console</button>
+    <button class="tab-btn" onclick="switchTab('games', 'mobile', this)">📱 Mobile</button>
+    <button class="tab-btn" onclick="switchTab('games', 'all', this)">🌐 Cross-Platform</button>
+  </div>
+
+  <div id="games-pc" class="tab-content active">
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-tag tag-pc">PC</span>
+        <span class="card-icon">⚔️</span>
+        <h3>Dota 2</h3>
+        <p>Developed by Valve. The most complex MOBA ever made. Features over 120 heroes, a brutally deep item system, and a massive prize pool competitive scene (The International). Considered the "chess" of MOBAs.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-pc">PC</span>
+        <span class="card-icon">🔮</span>
+        <h3>League of Legends</h3>
+        <p>By Riot Games. The most played PC game in the world for years. Known for its polished hero designs (Champions), seasonal updates, and the massive esports ecosystem including Worlds Championship.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-pc">PC</span>
+        <span class="card-icon">⚡</span>
+        <h3>SMITE</h3>
+        <p>By Hi-Rez Studios. A unique third-person perspective MOBA featuring gods from world mythologies. Its action-game feel makes it more accessible to console players.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-pc">PC</span>
+        <span class="card-icon">🌀</span>
+        <h3>Heroes of the Storm</h3>
+        <p>By Blizzard. Features characters from all Blizzard universes (WoW, Diablo, StarCraft). Known for faster matches and team-focused objectives over individual performance.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="games-mobile" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-tag tag-mobile">Mobile</span>
+        <span class="card-icon">⚡</span>
+        <h3>Mobile Legends: Bang Bang</h3>
+        <p>By Moonton. The biggest MOBA in Southeast Asia. Known for fast 10-15 minute matches, simple controls optimized for touchscreen, and a massive roster of heroes with distinct roles.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-mobile">Mobile</span>
+        <span class="card-icon">🔥</span>
+        <h3>Honor of Kings</h3>
+        <p>By TiMi Studio (Tencent). The highest-earning mobile game globally. Massive in China with over 100 million daily active players. Features heroes inspired by Chinese history and mythology.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-mobile">Mobile</span>
+        <span class="card-icon">🌙</span>
+        <h3>Wild Rift</h3>
+        <p>By Riot Games. League of Legends adapted for mobile. Brings the LoL champion roster to phones with refined controls and shorter match times of 15-20 minutes.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-mobile">Mobile</span>
+        <span class="card-icon">🏆</span>
+        <h3>Vainglory</h3>
+        <p>One of the first major mobile MOBAs. Pioneered the concept of console-quality MOBA on mobile devices and helped prove the genre could thrive on touchscreens.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="games-all" class="tab-content">
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-tag tag-crossplay">Cross-Platform</span>
+        <span class="card-icon">🛡️</span>
+        <h3>Pokémon UNITE</h3>
+        <p>By TiMi Studio. Available on Nintendo Switch, iOS, and Android. Introduced the MOBA concept to Pokémon fans with accessible gameplay and beloved characters.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-crossplay">Cross-Platform</span>
+        <span class="card-icon">⚙️</span>
+        <h3>Arena of Valor</h3>
+        <p>By Tencent. Available across mobile and Nintendo Switch. Internationally known version of Honor of Kings with DC Comics hero crossovers.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight mt-2">
+    <strong class="text-cyan">Did You Know?</strong> — The MOBA genre was born from a <em>Warcraft III</em> custom map called "Defense of the Ancients" (DotA) made by community modders in 2003. A fan-made game mode spawned a billion-dollar industry.
+  </div>
+</section>
+
+<!-- SECTION 3: WHY STRATEGY -->
+<section class="section" id="why-strategy">
+  <div class="section-label">Chapter 03</div>
+  <h2 class="section-title">Why You <span>Need Strategy</span> to Win</h2>
+  <p class="section-desc">MOBA games are not about button-mashing. Without strategy, even the most skilled player will lose consistently. Here's why strategy is the foundation of winning.</p>
+
+  <div class="quote-block">
+    <p>In every game that matters, victory belongs not to the strongest, but to the one who best understands the situation and adapts.</p>
+    <cite>— Sun Tzu (adapted from The Art of War)</cite>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">
+      <span>🎯 Every Decision Has a Consequence</span>
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-panel">
+      <div class="accordion-panel-inner">
+        In a MOBA, every action — where you walk, what you buy, who you attack — has ripple effects. Walking to the wrong lane wastes time. Dying once gives the enemy gold and experience advantage. Over 30 minutes, hundreds of small decisions compound into either a victory or a defeat. Strategy ensures your decisions are purposeful, not random.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">
+      <span>⚖️ The Enemy Is Adapting Too</span>
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-panel">
+      <div class="accordion-panel-inner">
+        Your opponents are not static. They adjust their items to counter yours, they change which lane they're in, they set traps. Without strategic thinking, you'll always be reacting blindly. Strategy means you anticipate what the enemy will do before they do it, giving you the upper hand. Think 3 moves ahead — like a chess player.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">
+      <span>🤝 5v5 Requires Coordination, Not Just Individual Skill</span>
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-panel">
+      <div class="accordion-panel-inner">
+        A team of 5 individually skilled players who don't coordinate will LOSE to a team of 5 average players who follow a clear strategy. This is proven repeatedly in professional esports. Strategy aligns 5 different people towards one unified goal, turning individual actions into team power.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">
+      <span>📊 Resources Are Limited — Spend Them Wisely</span>
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-panel">
+      <div class="accordion-panel-inner">
+        Time, gold, health, and mana are all resources. Every second you spend farming in the jungle is a second you're not helping your team. Every ability you waste means less firepower in a fight. Strategy is fundamentally about resource management — maximizing what you have and denying the enemy theirs.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">
+      <span>🏆 Mechanical Skill Has a Ceiling — Strategy Doesn't</span>
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-panel">
+      <div class="accordion-panel-inner">
+        Your hand speed and reaction time will plateau. But your game knowledge, decision-making, and strategic depth can improve forever. The highest-ranked players in any MOBA are not necessarily the fastest — they're the smartest. Strategy is the unlimited scaling factor of your performance.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: STRATEGIES -->
+<section class="section" id="strategies">
+  <div class="section-label">Chapter 04</div>
+  <h2 class="section-title">Basic to <span>Advanced Strategies</span></h2>
+  <p class="section-desc">Strategy in MOBAs exists at multiple levels. Master them one tier at a time. Don't skip ahead — every layer builds on the last.</p>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('strat', 'basic', this)">🟢 Basic</button>
+    <button class="tab-btn" onclick="switchTab('strat', 'intermediate', this)">🔵 Intermediate</button>
+    <button class="tab-btn" onclick="switchTab('strat', 'advanced', this)">🟣 Advanced</button>
+    <button class="tab-btn" onclick="switchTab('strat', 'expert', this)">🔴 Expert</button>
+  </div>
+
+  <div id="strat-basic" class="tab-content active">
+    <div class="strategy-tier">
+      <span class="tier-label tier-beginner">Beginner Level</span>
+      <h4>Learn Your Role</h4>
+      <p>Every hero has a designated role. Playing your role correctly (Tank = absorb damage and protect, Carry = deal damage in late game, Support = heal and enable teammates) is the single most impactful thing you can do as a beginner. Never try to do everything yourself.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-beginner">Beginner Level</span>
+      <h4>Last-Hitting / Farming</h4>
+      <p>You only earn gold from a minion or creep if you deliver the killing blow. Practice timing your attacks to land the last hit. More gold means better items earlier, which snowballs into a significant power advantage.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-beginner">Beginner Level</span>
+      <h4>Don't Die Needlessly</h4>
+      <p>Every death gives the enemy gold, experience, and map advantage. "Not feeding" is more impactful than killing. When uncertain, play safe near your tower. A 0/0/5 (zero kills, zero deaths, five assists) game is often better than a 5/5/0 game.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-beginner">Beginner Level</span>
+      <h4>Map Awareness — Look at the Mini-Map</h4>
+      <p>Check the mini-map every 5-10 seconds. If you don't know where an enemy hero is, assume they're about to gank you and play cautiously. The mini-map tells you where your team is, where enemies were last seen, and where you should be moving.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-beginner">Beginner Level</span>
+      <h4>Focus Objectives Over Kills</h4>
+      <p>Killing an enemy hero feels great but only gives a temporary advantage. Destroying a tower, securing a Dragon, or taking the enemy base gives permanent advantages. Always ask: "After this kill, what objective should we take?"</p>
+    </div>
+  </div>
+
+  <div id="strat-intermediate" class="tab-content">
+    <div class="strategy-tier">
+      <span class="tier-label tier-intermediate">Intermediate Level</span>
+      <h4>Wave Management</h4>
+      <p>Controlling the minion wave is a deep art. "Freezing" the wave near your tower forces enemies to walk far and get ganked. "Shoving" the wave into the tower lets you roam and help other lanes. When you're about to leave your lane, always push the wave first so the enemy doesn't gain free farm while you're away.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-intermediate">Intermediate Level</span>
+      <h4>Vision Control (Warding)</h4>
+      <p>Place vision wards (observers/sentinels) in bushes, near objectives, and at key chokepoints. Vision means information — you can see enemy movements and avoid ambushes. Deny enemy vision too by destroying their wards. Teams with better vision almost always win.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-intermediate">Intermediate Level</span>
+      <h4>Rotation and Roaming</h4>
+      <p>Don't stay in one lane all game. When your lane is won (pushed to the enemy tower), rotate to help Mid or help secure an objective. Being in the right place at the right time creates advantages across the whole map simultaneously.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-intermediate">Intermediate Level</span>
+      <h4>Counter-Picking in Hero Select</h4>
+      <p>The game can be won or lost in the character selection phase. Pick heroes that have strengths against the enemy composition. A well-coordinated draft that counters the enemy's strategy can make the in-game experience dramatically easier.</p>
+    </div>
+  </div>
+
+  <div id="strat-advanced" class="tab-content">
+    <div class="strategy-tier">
+      <span class="tier-label tier-advanced">Advanced Level</span>
+      <h4>Power Spike Timing</h4>
+      <p>Every hero has specific moments ("power spikes") where they are strongest — usually at certain level thresholds or when specific items are completed. Recognize when you or the enemy spikes in power and adjust aggression accordingly. Force fights when you're strong; avoid them when you're not.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-advanced">Advanced Level</span>
+      <h4>Split Pushing Strategy</h4>
+      <p>Send one strong, fast hero to push a side lane alone while your team threatens another objective. The enemy must respond with multiple people, creating a numbers advantage somewhere on the map. Requires excellent communication and timing to execute safely.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-advanced">Advanced Level</span>
+      <h4>Jungle Invading and Counter-Jungling</h4>
+      <p>Attack the enemy jungler's camps to deny them gold and experience. Time the enemy jungle's spawn timers and steal objectives. Pressure the enemy jungler early to set their entire team behind — a snowball that affects all 5 players simultaneously.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-advanced">Advanced Level</span>
+      <h4>Team Composition Synergy</h4>
+      <p>Build a team comp with a clear win condition: Engage-focused (initiate fights), Poke-focused (harass from afar), Pick-focused (isolate and eliminate one enemy at a time), or Teamfight (AOE damage combos). Every hero should serve the comp's strategy.</p>
+    </div>
+  </div>
+
+  <div id="strat-expert" class="tab-content">
+    <div class="strategy-tier">
+      <span class="tier-label tier-expert">Expert Level</span>
+      <h4>Macro Game Management</h4>
+      <p>The "macro" game is thinking at the map level — which objective to prioritize, when to group as 5, when to split, how to spend the lead you have. Most lower-ranked players win fights but lose games because they don't capitalize strategically after winning skirmishes.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-expert">Expert Level</span>
+      <h4>Psychological Warfare</h4>
+      <p>At the highest level, players manipulate enemy decisions. Bait enemies into unfavorable engages. Fake a retreat to draw out enemy abilities. Position ambiguously so the enemy doesn't know your intent. Games at the pro level are often won in the mind before they're won on the battlefield.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-expert">Expert Level</span>
+      <h4>Economy and Resource Denial</h4>
+      <p>Actively deny the enemy resources — deny their farm, steal their jungle camps, kill their supports to deny utility, destroy their wards to create blindness. Every resource denied to the enemy is a resource advantage for you without earning anything new.</p>
+    </div>
+    <div class="strategy-tier">
+      <span class="tier-label tier-expert">Expert Level</span>
+      <h4>Meta Adaptation</h4>
+      <p>The "meta" (most effective tactics available) changes with every patch. Expert players constantly study patch notes, watch professional matches, and adapt their hero pool and strategies. Staying ahead of the meta means you're ahead of your opponents before the game even begins.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: MINDSET -->
+<section class="section" id="mindset">
+  <div class="section-label">Chapter 05</div>
+  <h2 class="section-title">The Winning <span>Mindset</span></h2>
+  <p class="section-desc">Your mental state during a game is as important as your mechanical skill. The best players in the world talk about mindset more than mechanics.</p>
+
+  <div class="quote-block">
+    <p>You will tilt. You will lose. The champion is not the one who never falls — it's the one who gets up every single time, learns the lesson, and comes back stronger.</p>
+    <cite>— Professional MOBA Coach Philosophy</cite>
+  </div>
+
+  <div class="mindset-grid">
+    <div class="mindset-item">
+      <div class="mindset-icon">🧘</div>
+      <h4>Emotional Control</h4>
+      <p>Tilt (emotional frustration) destroys decision-making. When you're angry, you play faster, take more risks, and stop thinking. Stay calm. Take a breath after a bad play. Emotion is the enemy of logic.</p>
+    </div>
+    <div class="mindset-item">
+      <div class="mindset-icon">📚</div>
+      <h4>Growth Mindset</h4>
+      <p>Every loss is a lesson. Every death has a reason. Instead of blaming teammates, ask: "What could I have done differently?" This question alone is worth 100 Elo points in the long run.</p>
+    </div>
+    <div class="mindset-item">
+      <div class="mindset-icon">🎯</div>
+      <h4>Focus on What You Control</h4>
+      <p>You cannot control your teammate's performance. You can control your own positioning, decision-making, and communication. Focus your mental energy only on variables within your power.</p>
+    </div>
+    <div class="mindset-item">
+      <div class="mindset-icon">🔄</div>
+      <h4>Adaptability</h4>
+      <p>No plan survives first contact. The best players constantly re-evaluate the situation and change their approach. Rigidly sticking to a plan that isn't working is the hallmark of a losing player.</p>
+    </div>
+    <div class="mindset-item">
+      <div class="mindset-icon">🤝</div>
+      <h4>Positive Communication</h4>
+      <p>Toxic communication destroys team morale and loses games. Encouragement, clear callouts, and calm direction create a team environment where everyone plays better. A good leader wins fights before they start.</p>
+    </div>
+    <div class="mindset-item">
+      <div class="mindset-icon">⏳</div>
+      <h4>Patience & Long-Term Thinking</h4>
+      <p>Don't panic when behind. Many games are decided in the final 5 minutes. Play for the late game, wait for the right opportunity, and execute when the moment comes. Impatience causes more losses than bad mechanics.</p>
+    </div>
+    <div class="mindset-item">
+      <div class="mindset-icon">🧠</div>
+      <h4>Decision-Making Under Pressure</h4>
+      <p>The best MOBA players make correct calls in split seconds with incomplete information. Train this by slowing down your decisions during practice, so they become automatic under pressure.</p>
+    </div>
+    <div class="mindset-item">
+      <div class="mindset-icon">🚫</div>
+      <h4>Avoiding Ego</h4>
+      <p>Ego makes you take fights you shouldn't, ignore teammates' calls, and blame everyone else. The best players play for the team's victory, not their personal stats. Leave ego at the login screen.</p>
+    </div>
+  </div>
+
+  <div class="highlight mt-2">
+    <strong class="text-gold">The Tilt Cycle — Recognize It:</strong> Bad death → Frustration → Rushed decisions → More bad deaths → More frustration → GAME LOST. The only way to break the cycle is to pause, breathe, and consciously reset your mental state before your next action.
+  </div>
+</section>
+
+<!-- SECTION 6: BENEFITS -->
+<section class="section" id="benefits">
+  <div class="section-label">Chapter 06</div>
+  <h2 class="section-title">Real <span>Life Benefits</span> of Learning MOBA Strategy</h2>
+  <p class="section-desc">The strategic thinking, teamwork, and decision-making skills you build in MOBAs are directly transferable to real life. Here's how gaming makes you better at living.</p>
+
+  <div class="benefit-item">
+    <div class="benefit-num">01</div>
+    <div class="benefit-content">
+      <h4>Critical Thinking & Problem Solving</h4>
+      <p>Constantly evaluating situations, anticipating outcomes, and choosing optimal actions under pressure sharpens analytical thinking. These same skills are used in business decisions, engineering, and strategic planning.</p>
+    </div>
+  </div>
+
+  <div class="benefit-item">
+    <div class="benefit-num">02</div>
+    <div class="benefit-content">
+      <h4>Leadership and Communication</h4>
+      <p>Directing 4 other people toward a shared goal in real time builds leadership skills. Learning to communicate clearly, concisely, and positively under pressure is a skill that translates directly to managing teams and projects professionally.</p>
+    </div>
+  </div>
+
+  <div class="benefit-item">
+    <div class="benefit-num">03</div>
+    <div class="benefit-content">
+      <h4>Resource Management</h4>
+      <p>Managing gold, time, health, and cooldowns teaches resource optimization. This directly parallels financial management, project budgeting, and time allocation in business and personal life.</p>
+    </div>
+  </div>
+
+  <div class="benefit-item">
+    <div class="benefit-num">04</div>
+    <div class="benefit-content">
+      <h4>Emotional Regulation</h4>
+      <p>Learning to stay calm and think clearly when losing, frustrated, or under pressure is one of the most valuable life skills. High-performing executives and athletes describe the same mental discipline MOBAs develop.</p>
+    </div>
+  </div>
+
+  <div class="benefit-item">
+    <div class="benefit-num">05</div>
+    <div class="benefit-content">
+      <h4>Rapid Learning and Adaptation</h4>
+      <p>Every patch changes the game. Learning to quickly absorb new information, recognize what changed, and adapt your approach builds intellectual agility — a critical skill in fast-changing industries like tech, finance, and marketing.</p>
+    </div>
+  </div>
+
+  <div class="benefit-item">
+    <div class="benefit-num">06</div>
+    <div class="benefit-content">
+      <h4>Resilience and Persistence</h4>
+      <p>Climbing ranked ladders in any MOBA requires enduring hundreds of losses, learning from each one, and persisting. This grit and resilience directly mirrors what is needed to succeed in entrepreneurship, career development, and personal growth.</p>
+    </div>
+  </div>
+
+  <div class="benefit-item">
+    <div class="benefit-num">07</div>
+    <div class="benefit-content">
+      <h4>Multitasking and Prioritization</h4>
+      <p>Simultaneously managing your character, the mini-map, cooldown timers, teammate positions, and objectives develops the ability to handle multiple streams of information at once — a trait valued in doctors, pilots, traders, and project managers.</p>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p>Video games are the only medium that teaches strategy, teamwork, resource management, and emotional resilience simultaneously in real time. The future of leadership training might just involve a five-person queue.</p>
+    <cite>— Dr. Jane McGonigal, Game Designer and Author of "Reality is Broken"</cite>
+  </div>
+</section>
+
+<!-- SECTION 7: HABITS -->
+<section class="section" id="habits">
+  <div class="section-label">Chapter 07</div>
+  <h2 class="section-title">Essential <span>Habits Checklist</span></h2>
+  <p class="section-desc">Your habits determine your rank more than your talent. Below is a comprehensive comparison of winning habits versus losing ones. Click each good habit to track your progress!</p>
+
+  <div class="progress-widget">
+    <div class="progress-ring-wrap">
+      <svg width="130" height="130">
+        <circle cx="65" cy="65" r="55" fill="none" stroke="rgba(0,229,255,0.1)" stroke-width="10"/>
+        <circle id="progressCircle" cx="65" cy="65" r="55" fill="none" stroke="url(#progressGrad)" stroke-width="10" stroke-dasharray="345.4" stroke-dashoffset="345.4" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#00e5ff"/>
+            <stop offset="100%" stop-color="#ffc843"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="progress-label">
+        <span class="progress-pct" id="progressPct">0%</span>
+        <span class="progress-sub">HABITS BUILT</span>
+      </div>
+    </div>
+    <div style="margin-top:1rem;font-size:0.85rem;color:var(--text-dim)">Check off the good habits you've built. Track your progress to become a better player.</div>
+  </div>
+
+  <div class="habits-split">
+    <div class="habit-column good-col">
+      <h3>✅ Good Habits (WIN MORE)</h3>
+
+      <div class="habit-item" onclick="toggleHabit(this)">
+        <div class="habit-check"></div>
+        <div class="habit-text">
+          <span class="habit-title">Review your replays</span>
+          <span class="habit-desc">Watch your own matches to spot mistakes. What killed you? Was it a bad position? Wrong item choice? You can't fix what you don't see.</span>
+        </div>
+      </div>
+
+      <div class="habit-item" onclick="toggleHabit(this)">
+        <div class="habit-check"></div>
+        <div class="habit-text">
+          <span class="habit-title">Warm up before ranked matches</span>
+          <span class="habit-desc">Play 1-2 casual matches first to warm up mechanics and mental focus. Going straight into ranked cold leads to early mistakes.</span>
+        </div>
+      </div>
+
+      <div class="habit-item" onclick="toggleHabit(this)">
+        <div class="habit-check"></div>
+        <div class="habit-text">
+          <span class="habit-title">Master 2-3 heroes deeply</span>
+          <span class="habit-desc">Instead of playing 20 heroes casually, master 2-3. Deep mastery of fewer heroes gives more consistent, higher performance.</span>
+        </div>
+      </div>
+
+      <div class="habit-item" onclick="toggleHabit(this)">
+        <div class="habit-check"></div>
+        <div class="habit-text">
+          <span class="habit-title">Communicate with pings and callouts</span>
+          <span class="habit-desc">Always ping enemies missing, call incoming ganks, signal when you're ready to engage. Information shared is a team advantage.</span>
+        </div>
+      </div>
+
+      <div class="habit-item" onclick="toggleHabit(this)">
+        <div class="habit-check"></div>
+        <div class="habit-text">
+          <span class="habit-title">Check the mini-map every 5-10 seconds</span>
+          <span class="habit-desc">Make it a reflex. Players who watch the mini-map regularly get ambushed less and make smarter rotations.</span>
+        </div>
+      </div>
+
+      <div class="habit-item" onclick="toggleHabit(this)">
+        <div class="habit-check"></div>
+        <div class="habit-text">
+          <span class="habit-title">Stop playing after 2 consecutive losses</span>
+          <span class="habit-desc">Back-to-back losses trigger tilt. Step away, reset mentally, come back fresh. Forcing games while on tilt creates loss streaks.</span>
+        </div>
+      </div>
+
+      <div class="habit-item" onclick="toggleHabit(this)">
+        <div class="habit-check"></div>
+        <div class="habit-text">
+          <span class="habit-title">Study the patch notes after every update</span>
+          <span class="habit-desc">10 minutes of reading patch notes saves hours of losing games to a meta you didn't know had changed.</span>
+        </div>
+      </div>
+
+      <div class="habit-item" onclick="toggleHabit(this)">
+        <div class="habit-check"></div>
+        <div class="habit-text">
+          <span class="habit-title">Focus on objectives, not kills</span>
+          <span class="habit-desc">After winning a team fight, always ask "what objective do we take?" Towers and map control win games — not kill counts.</span>
+        </div>
+      </div>
+
+      <div class="habit-item" onclick="toggleHabit(this)">
+        <div class="habit-check"></div>
+        <div class="habit-text">
+          <span class="habit-title">Buy the right items, not your favorites</span>
+          <span class="habit-desc">Build items that counter the enemy composition, not the same comfortable build every game regardless of the situation.</span>
+        </div>
+      </div>
+
+      <div class="habit-item" onclick="toggleHabit(this)">
+        <div class="habit-check"></div>
+        <div class="habit-text">
+          <span class="habit-title">Maintain a positive attitude in chat</span>
+          <span class="habit-desc">Encouraging teammates lifts morale and performance. A cohesive team is more dangerous than a sum of its individual skills.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="habit-column bad-col">
+      <h3>❌ Bad Habits (LOSE MORE)</h3>
+
+      <div class="habit-item">
+        <div class="habit-check x" style="background:var(--red);color:#fff;font-weight:bold;">✕</div>
+        <div class="habit-text">
+          <span class="habit-title">Blaming teammates constantly</span>
+          <span class="habit-desc">Spending mental energy on blaming others means zero energy on improving your own play. "Teammates lost me the game" is the rallying cry of permanently low-ranked players.</span>
+        </div>
+      </div>
+
+      <div class="habit-item">
+        <div class="habit-check x" style="background:var(--red);color:#fff;font-weight:bold;">✕</div>
+        <div class="habit-text">
+          <span class="habit-title">Playing ranked when tired or angry</span>
+          <span class="habit-desc">Fatigue and anger impair decision-making as much as inexperience. Playing in these states is gambling your rank, not competing for it.</span>
+        </div>
+      </div>
+
+      <div class="habit-item">
+        <div class="habit-check x" style="background:var(--red);color:#fff;font-weight:bold;">✕</div>
+        <div class="habit-text">
+          <span class="habit-title">Hopping between 20 different heroes</span>
+          <span class="habit-desc">No depth, no mastery, no consistent performance. You'll always be mediocre with many heroes instead of excellent with a few.</span>
+        </div>
+      </div>
+
+      <div class="habit-item">
+        <div class="habit-check x" style="background:var(--red);color:#fff;font-weight:bold;">✕</div>
+        <div class="habit-text">
+          <span class="habit-title">Going for kills instead of objectives</span>
+          <span class="habit-desc">"Kill-hungry" players chase enemies across the map, ignoring free towers and objectives. Enemy teams exploit this predictability ruthlessly.</span>
+        </div>
+      </div>
+
+      <div class="habit-item">
+        <div class="habit-check x" style="background:var(--red);color:#fff;font-weight:bold;">✕</div>
+        <div class="habit-text">
+          <span class="habit-title">Never placing wards</span>
+          <span class="habit-desc">Playing without vision is playing blindfolded. Refusing to ward (especially as a support) is one of the highest-impact bad habits a player can have.</span>
+        </div>
+      </div>
+
+      <div class="habit-item">
+        <div class="habit-check x" style="background:var(--red);color:#fff;font-weight:bold;">✕</div>
+        <div class="habit-text">
+          <span class="habit-title">Building the same items every game</span>
+          <span class="habit-desc">A fixed build ignores the enemy's composition. It's a crutch that works sometimes but loses to any opponent who adapts to counter it.</span>
+        </div>
+      </div>
+
+      <div class="habit-item">
+        <div class="habit-check x" style="background:var(--red);color:#fff;font-weight:bold;">✕</div>
+        <div class="habit-text">
+          <span class="habit-title">Typing long arguments in team chat</span>
+          <span class="habit-desc">Every second typing is a second not farming, positioning, or helping. Arguments in chat never win games. They lose them by creating distraction and toxicity.</span>
+        </div>
+      </div>
+
+      <div class="habit-item">
+        <div class="habit-check x" style="background:var(--red);color:#fff;font-weight:bold;">✕</div>
+        <div class="habit-text">
+          <span class="habit-title">Playing on 3G / bad connection</span>
+          <span class="habit-desc">Lag in a reaction-speed game is an immediate handicap to your entire team, not just you. Playing with poor connection is disrespectful to 4 teammates counting on you.</span>
+        </div>
+      </div>
+
+      <div class="habit-item">
+        <div class="habit-check x" style="background:var(--red);color:#fff;font-weight:bold;">✕</div>
+        <div class="habit-text">
+          <span class="habit-title">Overextending after winning a fight</span>
+          <span class="habit-desc">Winning one fight doesn't mean you're unkillable. Overextending with low health after a fight wastes your advantage and hands the enemy a free kill.</span>
+        </div>
+      </div>
+
+      <div class="habit-item">
+        <div class="habit-check x" style="background:var(--red);color:#fff;font-weight:bold;">✕</div>
+        <div class="habit-text">
+          <span class="habit-title">Ignoring your team's calls</span>
+          <span class="habit-desc">Going solo when teammates ask for help causes lost team fights, wasted ultimates, and resentment. MOBA is a team game — solo plays rarely win as much as coordinated ones.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: FAMOUS STRATEGISTS -->
+<section class="section" id="legends">
+  <div class="section-label">Chapter 08</div>
+  <h2 class="section-title">Famous Strategists <span>& Their Core Principles</span></h2>
+  <p class="section-desc">The greatest victories in history, business, and esports share common strategic principles. Study them — they apply directly to your MOBA gameplay.</p>
+
+  <div class="quote-block">
+    <p>Strategy is not about what you do — it's about what you choose not to do. Every choice to focus on one thing is a choice to ignore something else. The master strategist chooses wisely.</p>
+    <cite>— Michael Porter, Harvard Business School</cite>
+  </div>
+
+  <div class="legend-grid">
+
+    <div class="legend-card">
+      <div class="legend-header">
+        <div class="legend-icon">🎮</div>
+        <div>
+          <div class="legend-name">Team OG — Dota 2</div>
+          <div class="legend-type">Esports • 2x TI Champions</div>
+        </div>
+      </div>
+      <div class="legend-body">
+        <p class="legend-strategy">Famous for "Chaos Strategy" — embracing unexpected, disruptive plays that opponents couldn't predict or prepare for, winning two consecutive The International championships.</p>
+        <ul class="legend-tactics">
+          <li>Use unconventional hero drafts to psychologically destabilize opponents</li>
+          <li>Play to the team's emotional momentum, not just strategy</li>
+          <li>Communicate openly about individual mental state during matches</li>
+          <li>Treat each draft as a new creative problem, not a formula</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <div class="legend-header">
+        <div class="legend-icon">🔷</div>
+        <div>
+          <div class="legend-name">T1 / Faker — League of Legends</div>
+          <div class="legend-type">Esports • 4x World Champion</div>
+        </div>
+      </div>
+      <div class="legend-body">
+        <p class="legend-strategy">Faker, called "The Unkillable Demon King," is the most decorated esports player ever. His approach combines deep game mastery, emotional composure, and relentless preparation.</p>
+        <ul class="legend-tactics">
+          <li>Master the fundamentals before flash mechanics</li>
+          <li>Never show emotion to opponents — maintain a neutral facade</li>
+          <li>Study opponents' tendencies and patterns exhaustively</li>
+          <li>Play for the team's win condition, not personal glory</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <div class="legend-header">
+        <div class="legend-icon">⚡</div>
+        <div>
+          <div class="legend-name">Sun Tzu — The Art of War</div>
+          <div class="legend-type">Ancient Strategist • Military General</div>
+        </div>
+      </div>
+      <div class="legend-body">
+        <p class="legend-strategy">Written 2,500 years ago, "The Art of War" describes principles used by every professional esports team today. Knowledge of self and enemy, deception, timing, and terrain control mirror MOBA concepts precisely.</p>
+        <ul class="legend-tactics">
+          <li>"Know your enemy, know yourself — a hundred battles, a hundred victories"</li>
+          <li>Win without fighting when possible (objective control, not just kills)</li>
+          <li>Use terrain and position to your advantage (bushes, high ground)</li>
+          <li>Strike when the enemy is exhausted or overextended</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <div class="legend-header">
+        <div class="legend-icon">🍎</div>
+        <div>
+          <div class="legend-name">Apple Inc. — Steve Jobs</div>
+          <div class="legend-type">Technology Company • Market Domination</div>
+        </div>
+      </div>
+      <div class="legend-body">
+        <p class="legend-strategy">Apple's strategy mirrors the "scaling carry" in MOBAs — invest heavily in the early game (design, ecosystem), survive the mid-game (intense competition), and dominate the late game (loyal user base lock-in).</p>
+        <ul class="legend-tactics">
+          <li>Focus on a small number of products done exceptionally well</li>
+          <li>Control the entire ecosystem (hardware + software = hero + items)</li>
+          <li>Create emotional loyalty in users, not just functional utility</li>
+          <li>Think 10 years ahead while competitors think 1 year ahead</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <div class="legend-header">
+        <div class="legend-icon">♟️</div>
+        <div>
+          <div class="legend-name">Magnus Carlsen — Chess</div>
+          <div class="legend-type">World Chess Champion • GOAT</div>
+        </div>
+      </div>
+      <div class="legend-body">
+        <p class="legend-strategy">The world chess champion's approach to strategy is near-perfect MOBA philosophy: maintain pressure even when there's no immediate win, play the long game, and force opponents into uncomfortable positions.</p>
+        <ul class="legend-tactics">
+          <li>Don't play for immediate advantage — play for positional superiority</li>
+          <li>Make moves that have no downside — maximize optionality</li>
+          <li>Turn small advantages into decisive advantages through patience</li>
+          <li>Study thousands of games to build pattern recognition</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <div class="legend-header">
+        <div class="legend-icon">🏈</div>
+        <div>
+          <div class="legend-name">New England Patriots — Bill Belichick</div>
+          <div class="legend-type">NFL • 6x Super Bowl Championships</div>
+        </div>
+      </div>
+      <div class="legend-body">
+        <p class="legend-strategy">Belichick's coaching style is the ultimate team MOBA strategy: specific roles, relentless preparation, adaptability, and "Do Your Job" — every player executing their role perfectly rather than trying to be a hero.</p>
+        <ul class="legend-tactics">
+          <li>Take away the opponent's best weapon (counterpick their carry)</li>
+          <li>Every player has one job — do it at 100% (role discipline)</li>
+          <li>Game plan specifically for each opponent every week</li>
+          <li>Exploit opponent tendencies and predictable patterns</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 9: INDIVIDUAL STRATEGIES -->
+<section class="section" id="individual">
+  <div class="section-label">Chapter 09</div>
+  <h2 class="section-title">Individual <span>Solo Play Strategies</span></h2>
+  <p class="section-desc">When you're playing solo queue (no pre-made team), you must maximize YOUR impact and carry the game with the team you're given. These strategies give you the highest personal win rate.</p>
+
+  <div class="quote-block">
+    <p>In solo queue, you can't control your teammates. But you can always be the best player on the map. That alone is enough to climb any ladder.</p>
+    <cite>— High-ELO Coaching Principle</cite>
+  </div>
+
+  <div class="strategy-card" data-num="01">
+    <h4>Play a "Flex" Role That Can Carry</h4>
+    <p>Choose heroes and roles that have high self-sufficiency — heroes that don't entirely depend on teammate support to deal damage, survive, or create plays. Assassins, hyper-carries, and strong junglers are often reliable solo queue climbers because they can win fights independently when teammates underperform.</p>
+  </div>
+
+  <div class="strategy-card" data-num="02">
+    <h4>Reduce Variables — Keep Your Strategy Simple</h4>
+    <p>The more complex your plan, the more it relies on teammates executing correctly. In solo queue, use simple, clear win conditions: "push mid after getting level 6," "take turtle after winning bot lane fight," "group mid at 10 minutes." Simple plans that 4 strangers can follow beat complex ones that require coordination.</p>
+  </div>
+
+  <div class="strategy-card" data-num="03">
+    <h4>Establish Early Dominance in Your Lane</h4>
+    <p>Win your lane first. A dominant early lane phase gives you gold and item advantages that make you stronger than your opponent for the rest of the game. Use this advantage to help other lanes before your snowball gets countered in the late game.</p>
+  </div>
+
+  <div class="strategy-card" data-num="04">
+    <h4>Identify and Protect the Winning Player</h4>
+    <p>In every game, one player on your team will be performing well. Identify them early and help them become unstoppable. Rotate to support them, feed them kills, buy them time to farm. Enabling your best player creates a force multiplier the enemy cannot easily handle.</p>
+  </div>
+
+  <div class="strategy-card" data-num="05">
+    <h4>Always Claim Something After a Kill</h4>
+    <p>After any successful fight, immediately identify the nearest objective and take it. Tower nearby? Destroy it. Major boss spawning? Claim it. Don't let team fights be wasted. The objective AFTER the kill is what actually wins the game.</p>
+  </div>
+
+  <div class="strategy-card" data-num="06">
+    <h4>Control the "Tilted" Narrative</h4>
+    <p>When your team is losing, use chat to redirect focus forward: "Let's regroup at mid," "Defend base, wait for their mistake," "Don't chase — farm and wait." A calm voice during adversity can turn a team's psychology around. You don't need to be the best player to be the most valuable one.</p>
+  </div>
+
+  <div class="strategy-card" data-num="07">
+    <h4>One Hero, One Build, One Focus Per Season</h4>
+    <p>Pick one hero to be your "main" for the season. Learn every matchup. Master every item path. Understand every timing. Depth of mastery with one hero wins more games than surface-level competence with many. High-ranked players often have 60-70% of their games on 2-3 heroes.</p>
+  </div>
+
+  <div class="strategy-card" data-num="08">
+    <h4>Manage Your Emotional State Like an Asset</h4>
+    <p>Your mental state is a limited resource. Stop playing when it's depleted (after 2 straight losses, after being insulted repeatedly in chat, when tired). Strong emotional state = better decisions = more wins. Treat your mental energy with the same respect as your hero's mana pool.</p>
+  </div>
+</section>
+
+<!-- SECTION 10: TEAM STRATEGIES -->
+<section class="section" id="team">
+  <div class="section-label">Chapter 10</div>
+  <h2 class="section-title">Team <span>Coordination Strategies</span></h2>
+  <p class="section-desc">When you're playing with a premade team or in a coordinated squad, the ceiling for what you can achieve rises dramatically. These strategies maximize team performance.</p>
+
+  <div class="quote-block">
+    <p>Alone you can go fast. Together you can go far. In a MOBA, you need both — speed of execution AND distance of vision. That's why the best teams think as one mind with five bodies.</p>
+    <cite>— Team OG's Coaching Philosophy</cite>
+  </div>
+
+  <div class="strategy-card" data-num="01">
+    <h4>Establish Roles AND Responsibilities</h4>
+    <p>Every team needs a shot-caller (the one who makes objective and fight calls), a playmaker (who initiates), a carry (who does most damage in teamfights), a support (who enables the carry), and a utility player (who adapts to what's needed). Clearly defined roles eliminate hesitation and confusion during critical moments.</p>
+  </div>
+
+  <div class="strategy-card" data-num="02">
+    <h4>Draft Around a Clear Win Condition</h4>
+    <p>Before the game starts, decide HOW you want to win: aggressive early game (snowball), strong teamfight (group and fight mid), split push (pressure multiple lanes), or late game scaling (survive until your carry is godlike). Every hero pick should serve this chosen win condition. Mixed comp with no clear win condition loses to a focused comp.</p>
+  </div>
+
+  <div class="strategy-card" data-num="03">
+    <h4>Practice "Pings Only" Communication</h4>
+    <p>Train your team to communicate essential information using pings without typing. Danger ping, missing ping, on-my-way ping — fast, silent, universally understood. Voice comms should be for important callouts only, not constant chatter. Noise kills focus.</p>
+  </div>
+
+  <div class="strategy-card" data-num="04">
+    <h4>Assign a Single Shot-Caller and Trust Them</h4>
+    <p>Five people making different calls simultaneously creates paralysis. Designate one person — usually the most experienced or the one with best map vision — as the primary shot-caller. Every team member must execute their call immediately and without question, even if they personally disagree. Discuss disagreements AFTER the match, not during it.</p>
+  </div>
+
+  <div class="strategy-card" data-num="05">
+    <h4>Synchronized Ultimates — Combo for Maximum Impact</h4>
+    <p>In team fights, the team that chains ultimates together deals significantly more damage with significantly less counterplay. Practice initiating chains: tank engages, assassin dives, crowd-control follows, damage dealer unloads. Rehearse the "rotation" in normal games before bringing it to ranked.</p>
+  </div>
+
+  <div class="strategy-card" data-num="06">
+    <h4>Wave Manipulation as a Team Weapon</h4>
+    <p>Coordinate wave management across all three lanes simultaneously. While Bot lane shoves the wave and rotates to mid, Top lane should freeze or apply pressure. Synchronized wave pushing across lanes creates map-wide pressure the enemy can't handle efficiently with only 5 players of their own.</p>
+  </div>
+
+  <div class="strategy-card" data-num="07">
+    <h4>Post-Game Review Sessions</h4>
+    <p>Great teams review their own performance after every session — not just the good plays, but the mistakes. Use replay tools to identify patterns: "We always lose teamfights at this objective." "We consistently get caught overextending at 15 minutes." Patterns that are identified can be corrected. Random mistakes can't.</p>
+  </div>
+
+  <div class="strategy-card" data-num="08">
+    <h4>Build Psychological Safety in Your Team</h4>
+    <p>Players perform best in environments where they feel safe to make mistakes without being punished or shamed. Google's "Project Aristotle" found that psychological safety is the #1 predictor of team performance — not individual talent. A team where everyone can say "I made a mistake, here's what I'll do differently" learns faster and outperforms toxic high-skill teams consistently.</p>
+  </div>
+
+  <div class="strategy-card" data-num="09">
+    <h4>Control Vision as a Team-Wide Effort</h4>
+    <p>Vision is everyone's responsibility, not just the support's. Every player should ward key chokepoints when entering contested areas. A team that sees the entire map makes better decisions collectively. "We should fight Lord" is meaningless if you don't know where 3 enemies are. See more, decide better, win more.</p>
+  </div>
+</section>
+
+<!-- SECTION 11: SUMMARY -->
+<section class="section" id="summary">
+  <div class="section-label">Chapter 11</div>
+  <h2 class="section-title">The <span>Master Summary</span></h2>
+  <p class="section-desc">Everything you need to remember condensed into the principles that separate winners from players who wonder why they keep losing.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🎯</span>
+      <h3>Know the Game</h3>
+      <p>Understand your role, your hero, the map, and the objectives. Knowledge is your first advantage.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧠</span>
+      <h3>Think Strategically</h3>
+      <p>Every action should have a purpose. Ask "Why am I doing this?" before every move. Purposeful play beats mechanical play.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧘</span>
+      <h3>Master Your Mind</h3>
+      <p>Emotional control, patience, and resilience are skills you develop. Tilt is optional. Growth is mandatory.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤝</span>
+      <h3>Elevate Your Team</h3>
+      <p>A rising tide lifts all boats. Be the player who makes teammates better, not worse. Positive leadership is the rarest skill in the game.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📈</span>
+      <h3>Build Good Habits</h3>
+      <p>Consistent good habits compound over hundreds of games into rank gains that seem magical to others — but are simply the result of disciplined practice.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌍</span>
+      <h3>Apply It to Life</h3>
+      <p>Strategy, leadership, resilience, and resource management — what you build here, you carry everywhere. The battlefield is just the classroom.</p>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <div class="catchphrase">
+      "Think First. Act Decisively.<br>Win Consistently."
+    </div>
+    <p style="margin-top:1.5rem;color:var(--text-dim);font-size:1rem;max-width:600px;margin-left:auto;margin-right:auto;">The players who reach the top are not the fastest, the luckiest, or even the most talented. They are the ones who never stop learning, never stop adapting, and never stop believing that the next game is an opportunity — not a gamble.</p>
+  </div>
+
+  <div class="quote-block">
+    <p>Champions are not born in the final fight. They are forged in the ten thousand games before it — in every mistake they learned from, every teammate they lifted, and every decision they made with clarity instead of emotion.</p>
+    <cite>— The Soul of Every MOBA Champion</cite>
+  </div>
+
+  <div class="quote-block">
+    <p>The secret to winning isn't playing more games. It's playing every game with intention.</p>
+    <cite>— Anonymous Grandmaster Player</cite>
+  </div>
+
+  <div class="quote-block">
+    <p>It's not whether you get knocked down, it's whether you get up.</p>
+    <cite>— Vince Lombardi (NFL Coach — applies equally to MOBA ranked queues)</cite>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div style="font-size:1.1rem;color:var(--cyan);font-family:'Exo 2',sans-serif;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;margin-bottom:0.5rem;">MOBA MASTERY GUIDE</div>
+  <div>The Ultimate Strategic Playbook for Multiplayer Online Battle Arena Games</div>
+  <div style="margin-top:0.5rem;color:rgba(106,127,158,0.5);">// STUDY THE META. MASTER THE MINDSET. DOMINATE THE MAP. //</div>
+</footer>
+
+<script>
+  // ── SCROLL REVEAL ──────────────────────────────────────────────
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+  sections.forEach(s => observer.observe(s));
+
+  // ── NAV ACTIVE STATE ───────────────────────────────────────────
+  const navItems = document.querySelectorAll('.nav-item');
+  const sectionEls = document.querySelectorAll('section[id]');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sectionEls.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 150) current = s.id;
+    });
+    navItems.forEach(n => {
+      n.classList.toggle('active', n.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ── TABS ──────────────────────────────────────────────────────
+  function switchTab(group, id, btn) {
+    document.querySelectorAll(`[id^="${group}-"]`).forEach(el => el.classList.remove('active'));
+    document.getElementById(`${group}-${id}`).classList.add('active');
+    btn.closest('.tab-bar').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // ── ACCORDION ────────────────────────────────────────────────
+  function toggleAccordion(btn) {
+    const panel = btn.nextElementSibling;
+    const isOpen = panel.classList.contains('open');
+    btn.classList.toggle('open', !isOpen);
+    panel.classList.toggle('open', !isOpen);
+  }
+
+  // ── HABIT CHECKLIST ───────────────────────────────────────────
+  const totalGoodHabits = document.querySelectorAll('.good-col .habit-item').length;
+  let checkedCount = 0;
+
+  function toggleHabit(item) {
+    const check = item.querySelector('.habit-check');
+    const wasChecked = item.classList.contains('checked');
+    item.classList.toggle('checked', !wasChecked);
+    check.textContent = wasChecked ? '' : '✓';
+    check.style.color = wasChecked ? '' : '#060c18';
+    checkedCount = document.querySelectorAll('.good-col .habit-item.checked').length;
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const pct = Math.round((checkedCount / totalGoodHabits) * 100);
+    document.getElementById('progressPct').textContent = pct + '%';
+    const circumference = 345.4;
+    const offset = circumference - (pct / 100) * circumference;
+    document.getElementById('progressCircle').style.strokeDashoffset = offset;
+  }
+
+  // ── SMOOTH SCROLL ─────────────────────────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ── HERO PARALLAX ─────────────────────────────────────────────
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const hero = document.querySelector('.hero');
+    if (hero && scrolled < window.innerHeight) {
+      hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+    }
+  });
+</script>
+</body>
+</html>
